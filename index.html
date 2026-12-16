@@ -1,0 +1,463 @@
+<html>
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="This is my personal profile page.">
+
+  <title>Dhruv Patel</title>
+
+  <script src="feedback.js" defer></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --background: #030303;
+      --text-primary: #FEFEFE;
+      --text-secondary: #878787;
+      --border: #373737;
+      --surface: #0A0A0A;
+      --font-main: 'Inter', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 110px;
+    }
+
+    body {
+      background-color: var(--background);
+      color: var(--text-primary);
+      font-family: var(--font-main);
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul, ol {
+      list-style-position: inside;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      width: 80%;
+      min-height: 100px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--background);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-title {
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: -1.5px;
+      text-transform: uppercase;
+    }
+
+    header ul {
+      display: flex;
+      align-items: center;
+      gap: 42px;
+      list-style: none;
+    }
+
+    header ul a {
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: color 0.3s ease;
+    }
+
+    header ul a:hover {
+      color: var(--text-secondary);
+    }
+
+    main {
+      width: 80%;
+      margin: auto;
+    }
+
+    .section {
+      padding: 100px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    #hero_section {
+      min-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 60px;
+    }
+
+    .main_title {
+      font-size: clamp(64px, 11vw, 180px);
+      font-weight: 900;
+      line-height: 0.88;
+      letter-spacing: -0.075em;
+      text-transform: uppercase;
+      max-width: 1000px;
+    }
+
+    #hero_section p {
+      max-width: 650px;
+      align-self: flex-end;
+      color: var(--text-secondary);
+      font-size: 19px;
+      font-weight: 400;
+      line-height: 1.7;
+    }
+
+    .section_title,
+    #hobbies_title {
+      font-size: clamp(42px, 6vw, 90px);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.06em;
+      text-transform: uppercase;
+      margin-bottom: 50px;
+    }
+
+    #hobbies_list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0;
+      list-style: none;
+    }
+
+    .hobbies_list_item {
+      padding: 25px 10px;
+      border-top: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 22px;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .hobbies_list_item:hover {
+      color: var(--text-primary);
+    }
+
+    #education {
+      min-height: 250px;
+    }
+
+    #goals_list {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+      color: var(--text-secondary);
+      font-size: 20px;
+    }
+
+    .goals_list_item {
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    #terms_list {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 25px 40px;
+    }
+
+    .terms_list_item_title {
+      color: var(--text-primary);
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .terms_list_item_description {
+      color: var(--text-secondary);
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+    aside {
+      width: 80%;
+      margin: 80px auto;
+      padding: 35px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    aside h2 {
+      font-size: 28px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: -1px;
+      margin-bottom: 15px;
+    }
+
+    aside p {
+      color: var(--text-secondary);
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    aside button {
+      padding: 12px 20px;
+      margin: 5px 5px 5px 0;
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      font-family: var(--font-main);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    aside button:hover:not(:disabled) {
+      background: var(--text-primary);
+      color: var(--background);
+    }
+
+    aside button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    #feedback {
+      margin-top: 25px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    #waiting-count {
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 900px) {
+      header,
+      main,
+      aside {
+        width: 90%;
+      }
+
+      header ul {
+        gap: 20px;
+      }
+
+      header ul a {
+        font-size: 12px;
+        letter-spacing: 1px;
+      }
+
+      .main_title {
+        font-size: clamp(60px, 12vw, 110px);
+      }
+    }
+
+    @media (max-width: 600px) {
+      header {
+        min-height: 85px;
+        flex-direction: column;
+        justify-content: center;
+        gap: 18px;
+        padding: 20px 0;
+      }
+
+      .header-title {
+        font-size: 22px;
+      }
+
+      header ul {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+
+      header ul a {
+        font-size: 10px;
+        letter-spacing: 1px;
+      }
+
+      main,
+      aside {
+        width: 90%;
+      }
+
+      .section {
+        padding: 70px 0;
+      }
+
+      #hero_section {
+        min-height: 70vh;
+        gap: 40px;
+      }
+
+      .main_title {
+        font-size: clamp(48px, 13vw, 76px);
+        letter-spacing: -0.07em;
+      }
+
+      #hero_section p {
+        font-size: 15px;
+        align-self: flex-start;
+      }
+
+      .section_title,
+      #hobbies_title {
+        font-size: 45px;
+        margin-bottom: 35px;
+      }
+
+      #hobbies_list {
+        grid-template-columns: 1fr;
+      }
+
+      .hobbies_list_item {
+        font-size: 18px;
+      }
+
+      #terms_list {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .terms_list_item_description {
+        margin-bottom: 20px;
+      }
+
+      aside {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1 id="header_title" class="header-title">Dhruv Patel</h1>
+
+    <nav>
+      <ul>
+        <li><a href="#hero_section">Home</a></li>
+        <li><a href="#hobbies">Hobbies</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#goals">Goals</a></li>
+        <li><a href="#terms">Terms</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <section id="hero_section" class="section">
+      <h1 id="main_title" class="main_title" title="This is Personal Portfolio of Dhruv Patel">
+        Welcome To My Profile
+      </h1>
+
+      <p>
+        I'm a curious, multidisciplinary builder who loves exploring
+        new technologies and learning by building. I enjoy pushing
+        beyond my comfort zone, taking on ambitious projects, and
+        figuring things out along the way. Passionate about Automation,
+        Robotics, AI, and Cybersecurity, I'm driven by the intersection
+        of technology, creativity, and engineering to turn ideas into
+        reality. I am currently exploring Agentic AI and roles like FDE
+        very curiously.
+      </p>
+    </section>
+
+    <section id="hobbies" class="section">
+      <h2 id="hobbies_title">Hobbies</h2>
+
+      <ul id="hobbies_list">
+        <li class="hobbies_list_item">Programming</li>
+        <li class="hobbies_list_item">Building Projects</li>
+        <li class="hobbies_list_item">Gaming & Sports</li>
+        <li class="hobbies_list_item">Travelling</li>
+      </ul>
+    </section>
+
+    <section id="education" class="section">
+      <h2 id="education_title" class="section_title">
+        Education
+      </h2>
+    </section>
+
+    <section id="goals" class="section">
+      <h2 id="goals_title" class="section_title">
+        Goals
+      </h2>
+
+      <ol id="goals_list">
+        <li class="goals_list_item"></li>
+        <li class="goals_list_item"></li>
+        <li class="goals_list_item"></li>
+      </ol>
+    </section>
+
+    <section id="terms" class="section">
+      <h2 id="terms_title" class="section_title">
+        Terms
+      </h2>
+
+      <dl id="terms_list">
+        <dt class="terms_list_item_title"></dt>
+        <dd class="terms_list_item_description"></dd>
+
+        <dt class="terms_list_item_title"></dt>
+        <dd class="terms_list_item_description"></dd>
+
+        <dt class="terms_list_item_title"></dt>
+        <dd class="terms_list_item_description"></dd>
+      </dl>
+    </section>
+
+  </main>
+
+  <aside aria-label="Build feedback">
+    <h2>Build feedback</h2>
+
+    <p>
+      Save and reload before checking. These are limited structural checks;
+      inspect your content and run the exercise tests too.
+    </p>
+
+    <button type="button" data-build-check="document">Check document</button>
+    <button type="button" data-build-check="lists">Check lists</button>
+    <button type="button" data-build-check="education">Check education</button>
+    <button type="button" data-build-check="images">Check images</button>
+    <button type="button" data-build-check="form">Check form structure</button>
+
+    <p id="feedback" role="status" aria-live="polite" aria-atomic="true">
+      No checks yet.
+    </p>
+
+    <p id="waiting-count">Waiting: 0</p>
+
+    <button id="next-feedback" type="button" disabled>
+      Next feedback
+    </button>
+  </aside>
+
+</body>
+</html>
