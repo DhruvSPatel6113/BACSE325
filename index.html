@@ -106,7 +106,7 @@
     #hero_section {
       min-height: 80vh;
       display: flex;
-      flex-direction: column;
+      flex-direction: row;
       justify-content: center;
       align-items: flex-start;
       gap: 60px;
@@ -218,7 +218,7 @@
       margin-bottom: 20px;
     }
 
-    aside button {
+    aside button, #contact button {
       padding: 12px 20px;
       margin: 5px 5px 5px 0;
       background: transparent;
@@ -239,6 +239,62 @@
     aside button:disabled {
       opacity: 0.4;
       cursor: not-allowed;
+    }
+
+    #contact{
+      background-color: var(--surface);
+      margin: 80px auto;
+      border: 1px solid var(--border);
+      padding: 35px;
+      justify-content: center;
+    }
+
+    #contact_form{
+      display: flex;
+      flex-direction: column;
+      color: var(--text-secondary);
+      width: 50%;
+    }
+
+    #contact_form button{
+      width: 200px;
+    }
+
+    #contact_form button:hover{
+      color: var(--background);
+      background-color: var(--text-primary);
+    }
+
+    #contact h2{
+      font: var(--font-main);
+      text-transform: uppercase;
+      letter-spacing: -1px;
+      font-size: 28px;
+      font-weight: 800;
+      padding-bottom: 30px;
+    }
+
+    #contact_form div{
+      display: flex;
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    #contact_form div label{
+      width: 50%;
+    }
+
+    #contact_form div input{
+      width: 50%;
+      background: transparent;
+      border: 1px solid var(--border);
+      height: 30px;
+      offset: unset;
+      outline-offset: unset;
+    }
+
+    #contact_form div input::selection{
+      border: 1px solid var(--border);
     }
 
     #feedback {
@@ -430,6 +486,23 @@
         <dt class="terms_list_item_title"></dt>
         <dd class="terms_list_item_description"></dd>
       </dl>
+    </section>
+
+    <section id="contact" class="section">
+      <h2>Contact Me</h2>
+      <form id="contact_form">
+        <div>
+          <label for="visitor">Your Name: </label>
+          <input id="visitor" name="visitor" required>
+        </div>
+        <div>
+          <label for="email">Email: </label>
+          <input id="email" name="email" type="email" required>
+        </div>
+        <div style="border: none;">
+          <button type="submit">Check message</button>
+        </div>
+        </form>
     </section>
 
   </main>
