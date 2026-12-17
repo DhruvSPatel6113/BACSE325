@@ -13,7 +13,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
 
   <style>
     * {
@@ -24,8 +25,8 @@
 
     :root {
       --background: #030303;
-      --text-primary: #FEFEFE;
-      --text-secondary: #878787;
+      --text-primary: rgb(248, 110, 86);
+      --text-secondary: burlywood;
       --border: #373737;
       --surface: #0A0A0A;
       --font-main: 'Inter', sans-serif;
@@ -48,7 +49,8 @@
       color: inherit;
     }
 
-    ul, ol {
+    ul,
+    ol {
       list-style-position: inside;
     }
 
@@ -81,7 +83,7 @@
     }
 
     header ul a {
-      color: var(--text-primary);
+      color: var(--text-secondary);
       font-size: 14px;
       font-weight: 500;
       letter-spacing: 2px;
@@ -106,10 +108,10 @@
     #hero_section {
       min-height: 80vh;
       display: flex;
-      flex-direction: row;
+      flex-direction: column;
       justify-content: center;
       align-items: flex-start;
-      gap: 60px;
+      gap: 50vh;
     }
 
     .main_title {
@@ -128,6 +130,24 @@
       font-size: 19px;
       font-weight: 400;
       line-height: 1.7;
+    }
+
+    #about div {
+      display: flex;
+      flex-direction: column;
+      width: 50%;
+      justify-self: flex-end;
+    }
+
+    #about div h2 {
+      text-transform: uppercase;
+      font-weight: 800;
+    }
+
+    #about div p {
+      color: var(--text-secondary);
+      font-size: large;
+      letter-spacing: 0.1em;
     }
 
     .section_title,
@@ -162,6 +182,27 @@
 
     #education {
       min-height: 250px;
+    }
+
+    #education_table{
+      border: 1px solid var(--border);
+      width: 60%;
+      padding-bottom: 30px;
+      padding-top: 10px;
+    }
+
+    .table_content{
+      color: var(--text-secondary);
+      font-size: large;
+      display: flex;
+      justify-content: space-evenly;
+    }
+
+    #table_heading{
+      font-size: larger;
+      display: flex;
+      justify-content: space-evenly;
+      padding-bottom: 20px;
     }
 
     #goals_list {
@@ -218,7 +259,8 @@
       margin-bottom: 20px;
     }
 
-    aside button, #contact button {
+    aside button,
+    #contact button {
       padding: 12px 20px;
       margin: 5px 5px 5px 0;
       background: transparent;
@@ -241,7 +283,7 @@
       cursor: not-allowed;
     }
 
-    #contact{
+    #contact {
       background-color: var(--surface);
       margin: 80px auto;
       border: 1px solid var(--border);
@@ -249,23 +291,23 @@
       justify-content: center;
     }
 
-    #contact_form{
+    #contact_form {
       display: flex;
       flex-direction: column;
       color: var(--text-secondary);
       width: 50%;
     }
 
-    #contact_form button{
+    #contact_form button {
       width: 200px;
     }
 
-    #contact_form button:hover{
+    #contact_form button:hover {
       color: var(--background);
       background-color: var(--text-primary);
     }
 
-    #contact h2{
+    #contact h2 {
       font: var(--font-main);
       text-transform: uppercase;
       letter-spacing: -1px;
@@ -274,27 +316,26 @@
       padding-bottom: 30px;
     }
 
-    #contact_form div{
+    #contact_form div {
       display: flex;
       padding: 10px;
       border-bottom: 1px solid var(--border);
     }
 
-    #contact_form div label{
+    #contact_form div label {
       width: 50%;
     }
 
-    #contact_form div input{
+    #contact_form div input {
       width: 50%;
       background: transparent;
       border: 1px solid var(--border);
       height: 30px;
-      offset: unset;
-      outline-offset: unset;
     }
 
-    #contact_form div input::selection{
-      border: 1px solid var(--border);
+    #contact_form div input:focus-visible {
+      offset: unset;
+      outline-offset: unset;
     }
 
     #feedback {
@@ -308,6 +349,7 @@
     }
 
     @media (max-width: 900px) {
+
       header,
       main,
       aside {
@@ -429,21 +471,26 @@
       <h1 id="main_title" class="main_title" title="This is Personal Portfolio of Dhruv Patel">
         Welcome To My Profile
       </h1>
+    </section>
 
-      <p>
-        I'm a curious, multidisciplinary builder who loves exploring
-        new technologies and learning by building. I enjoy pushing
-        beyond my comfort zone, taking on ambitious projects, and
-        figuring things out along the way. Passionate about Automation,
-        Robotics, AI, and Cybersecurity, I'm driven by the intersection
-        of technology, creativity, and engineering to turn ideas into
-        reality. I am currently exploring Agentic AI and roles like FDE
-        very curiously.
-      </p>
+    <section id="about" class="section">
+      <div>
+        <h2 id="about_title" class="section_title">About Me</h2>
+        <p>
+          I'm a curious, multidisciplinary builder who loves exploring
+          new technologies and learning by building. I enjoy pushing
+          beyond my comfort zone, taking on ambitious projects, and
+          figuring things out along the way. Passionate about Automation,
+          Robotics, AI, and Cybersecurity, I'm driven by the intersection
+          of technology, creativity, and engineering to turn ideas into
+          reality. I am currently exploring Agentic AI and roles like FDE
+          very curiously.
+        </p>
+      </div>
     </section>
 
     <section id="hobbies" class="section">
-      <h2 id="hobbies_title">Hobbies</h2>
+      <h2 id="hobbies_title" class="section_title">Hobbies</h2>
 
       <ul id="hobbies_list">
         <li class="hobbies_list_item">Programming</li>
@@ -457,6 +504,18 @@
       <h2 id="education_title" class="section_title">
         Education
       </h2>
+      <table id="education_table">
+        <tr id="table_heading">
+          <th scope="col">Qualification</th>
+          <th scope="col">Institution</th>
+          <th scope="col">Year</th>
+        </tr>
+        <tr class="table_content">
+          <th scope="row">B.Tech CSE Core</th>
+          <th>VIT Vellore</th>
+          <th>2029</th>
+        </tr>
+      </table>
     </section>
 
     <section id="goals" class="section">
@@ -465,9 +524,9 @@
       </h2>
 
       <ol id="goals_list">
-        <li class="goals_list_item"></li>
-        <li class="goals_list_item"></li>
-        <li class="goals_list_item"></li>
+        <li class="goals_list_item">Master Cybersecurity</li>
+        <li class="goals_list_item">Master Robotics And Automation</li>
+        <li class="goals_list_item">Build a Startup</li>
       </ol>
     </section>
 
@@ -477,15 +536,25 @@
       </h2>
 
       <dl id="terms_list">
-        <dt class="terms_list_item_title"></dt>
-        <dd class="terms_list_item_description"></dd>
+        <dt class="terms_list_item_title">Inverse Kinematics</dt>
+        <dd class="terms_list_item_description">The mathematical process of calculating the exact joint angles needed to
+          place a robot's end-effector at a specific target position in 3D space.
+        </dd>
 
-        <dt class="terms_list_item_title"></dt>
-        <dd class="terms_list_item_description"></dd>
+        <dt class="terms_list_item_title">Firmware Root of Trust</dt>
+        <dd class="terms_list_item_description">An immutable, hardware-anchored cryptographic foundation built directly
+          into a device's chip that verifies the integrity of the bootloader and operating system before allowing the
+          device to start up.</dd>
 
-        <dt class="terms_list_item_title"></dt>
-        <dd class="terms_list_item_description"></dd>
+        <dt class="terms_list_item_title">Ground Bounce</dt>
+        <dd class="terms_list_item_description">A sudden voltage spike on a circuit's ground reference caused by
+          multiple high-speed digital outputs switching simultaneously, which can trigger false logic states if proper
+          decoupling capacitors aren't placed near the IC pins.</dd>
       </dl>
+    </section>
+
+    <section id="gallery" class="section">
+      <h2 id="gallery_title" class="section_title">Gallery</h2>
     </section>
 
     <section id="contact" class="section">
@@ -502,7 +571,7 @@
         <div style="border: none;">
           <button type="submit">Check message</button>
         </div>
-        </form>
+      </form>
     </section>
 
   </main>
@@ -533,4 +602,5 @@
   </aside>
 
 </body>
+
 </html>
