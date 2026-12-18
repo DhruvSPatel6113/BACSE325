@@ -1,11 +1,10 @@
-<html>
 <!doctype html>
 <html lang="en">
 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="This is my personal profile page.">
+  <meta name="description" content="Personal profile page of Dhruv Patel introducing his interests, education, projects, and contact form.">
 
   <title>Dhruv Patel</title>
 
@@ -92,7 +91,7 @@
     }
 
     header ul a:hover {
-      color: var(--text-secondary);
+      color: white;
     }
 
     main {
@@ -107,20 +106,33 @@
 
     #hero_section {
       min-height: 80vh;
+      padding: 40px 0;
       display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: flex-start;
-      gap: 50vh;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      gap: 40px;
     }
 
     .main_title {
-      font-size: clamp(64px, 11vw, 180px);
+      font-size: clamp(56px, 8.5vw, 140px);
       font-weight: 900;
       line-height: 0.88;
       letter-spacing: -0.075em;
       text-transform: uppercase;
-      max-width: 1000px;
+      max-width: 850px;
+    }
+
+    #profile_img {
+      height: 72vh;
+      max-height: 640px;
+      width: auto;
+      max-width: 45%;
+      object-fit: contain;
+      border: none;
+      border-radius: 16px;
+      filter: contrast(1.05);
+      mix-blend-mode: lighten;
     }
 
     #hero_section p {
@@ -184,25 +196,33 @@
       min-height: 250px;
     }
 
-    #education_table{
+    #education_table {
       border: 1px solid var(--border);
-      width: 60%;
-      padding-bottom: 30px;
-      padding-top: 10px;
+      width: 70%;
+      border-collapse: collapse;
     }
 
-    .table_content{
+    #education_table caption {
+      color: var(--text-secondary);
+      text-align: left;
+      margin-bottom: 15px;
+      font-size: 16px;
+    }
+
+    #education_table th,
+    #education_table td {
+      padding: 15px 20px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .table_content {
       color: var(--text-secondary);
       font-size: large;
-      display: flex;
-      justify-content: space-evenly;
     }
 
-    #table_heading{
+    #table_heading {
       font-size: larger;
-      display: flex;
-      justify-content: space-evenly;
-      padding-bottom: 20px;
     }
 
     #goals_list {
@@ -234,6 +254,38 @@
       color: var(--text-secondary);
       font-size: 17px;
       line-height: 1.6;
+    }
+
+    #gallery div {
+      display: flex;
+      width: 90%;
+      justify-content: space-evenly;
+      padding: 10px;
+    }
+
+    #gallery div img {
+      width: 200px;
+      height: auto;
+      opacity: 0.9;
+    }
+
+    #gallery #scada_img {
+      width: 420px;
+      max-width: 100%;
+      height: auto;
+    }
+
+    #gallery div figcaption {
+      color: var(--text-secondary);
+    }
+
+    #scada_title {
+      margin-top: 10px;
+    }
+
+    #scada_fig {
+      width: 90%;
+      justify-self: flex-start;
     }
 
     aside {
@@ -291,24 +343,33 @@
       justify-content: center;
     }
 
-    #contact_form {
+    #contact-form {
       display: flex;
       flex-direction: column;
       color: var(--text-secondary);
       width: 50%;
     }
 
-    #contact_form button {
+    #contact-form button {
       width: 200px;
     }
 
-    #contact_form button:hover {
+    #contact-form button:hover {
       color: var(--background);
       background-color: var(--text-primary);
     }
 
+    input[type="radio"],
+    input[type="checkbox"] {
+      color-scheme: dark;
+      accent-color: var(--text-primary);
+      width: auto;
+      height: auto;
+      margin-right: 6px;
+    }
+
     #contact h2 {
-      font: var(--font-main);
+      font-family: var(--font-main);
       text-transform: uppercase;
       letter-spacing: -1px;
       font-size: 28px;
@@ -316,26 +377,70 @@
       padding-bottom: 30px;
     }
 
-    #contact_form div {
+    #contact-form > div {
       display: flex;
-      padding: 10px;
+      align-items: center;
+      padding: 12px 10px;
       border-bottom: 1px solid var(--border);
     }
 
-    #contact_form div label {
+    #contact-form fieldset {
+      padding: 12px 10px;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    #contact-form legend {
+      float: left;
+      width: 50%;
+      padding: 0;
+      color: var(--text-secondary);
+    }
+
+    #contact-form .choice_group {
+      float: left;
+      width: 50%;
+      display: flex;
+      align-items: center;
+    }
+
+    #contact-form .choice_group label {
+      width: auto;
+      margin-right: 30px;
+    }
+
+    #contact-form > div label {
       width: 50%;
     }
 
-    #contact_form div input {
+    #contact-form input[type="text"],
+    #contact-form input[type="email"],
+    #contact-form textarea {
       width: 50%;
       background: transparent;
       border: 1px solid var(--border);
-      height: 30px;
+      color: white;
+      padding: 8px 10px;
+      font-family: var(--font-main);
     }
 
-    #contact_form div input:focus-visible {
-      offset: unset;
-      outline-offset: unset;
+    #contact-form input[type="text"],
+    #contact-form input[type="email"] {
+      height: 36px;
+    }
+
+    #contact-form .form_actions {
+      border-bottom: none;
+    }
+
+    footer {
+      width: 80%;
+      margin: 40px auto;
+      padding: 25px 0;
+      border-top: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 14px;
     }
 
     #feedback {
@@ -352,7 +457,8 @@
 
       header,
       main,
-      aside {
+      aside,
+      footer {
         width: 90%;
       }
 
@@ -396,8 +502,24 @@
       }
 
       main,
-      aside {
+      aside,
+      footer {
         width: 90%;
+      }
+
+      #contact-form,
+      #education_table,
+      #about div {
+        width: 100%;
+      }
+
+      #contact-form legend,
+      #contact-form .choice_group {
+        width: 100%;
+      }
+
+      #contact-form legend {
+        margin-bottom: 8px;
       }
 
       .section {
@@ -406,7 +528,15 @@
 
       #hero_section {
         min-height: 70vh;
+        flex-direction: column;
+        align-items: flex-start;
         gap: 40px;
+      }
+
+      #profile_img {
+        width: 260px;
+        max-width: 100%;
+        height: auto;
       }
 
       .main_title {
@@ -452,7 +582,7 @@
 <body>
 
   <header>
-    <h1 id="header_title" class="header-title">Dhruv Patel</h1>
+    <p id="header_title" class="header-title">Dhruv Patel</p>
 
     <nav>
       <ul>
@@ -461,6 +591,8 @@
         <li><a href="#education">Education</a></li>
         <li><a href="#goals">Goals</a></li>
         <li><a href="#terms">Terms</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
   </header>
@@ -468,23 +600,17 @@
   <main>
 
     <section id="hero_section" class="section">
-      <h1 id="main_title" class="main_title" title="This is Personal Portfolio of Dhruv Patel">
-        Welcome To My Profile
+      <h1 id="main_title" class="main_title" title="Personal profile page of Dhruv Patel">
+        Dhruv Patel's Profile
       </h1>
+      <img id="profile_img" src="images/profile.jpg" alt="Profile avatar illustration of Dhruv Patel" width="500">
     </section>
 
     <section id="about" class="section">
       <div>
         <h2 id="about_title" class="section_title">About Me</h2>
         <p>
-          I'm a curious, multidisciplinary builder who loves exploring
-          new technologies and learning by building. I enjoy pushing
-          beyond my comfort zone, taking on ambitious projects, and
-          figuring things out along the way. Passionate about Automation,
-          Robotics, AI, and Cybersecurity, I'm driven by the intersection
-          of technology, creativity, and engineering to turn ideas into
-          reality. I am currently exploring Agentic AI and roles like FDE
-          very curiously.
+          I'm a curious builder who loves learning by making real projects. Passionate about automation, robotics, AI, and cybersecurity, I can build web interfaces and computer vision detection pipelines to turn ideas into reality. Right now, I want to learn more about Agentic AI systems and hardware-level security while exploring engineering roles.
         </p>
       </div>
     </section>
@@ -505,16 +631,26 @@
         Education
       </h2>
       <table id="education_table">
-        <tr id="table_heading">
-          <th scope="col">Qualification</th>
-          <th scope="col">Institution</th>
-          <th scope="col">Year</th>
-        </tr>
-        <tr class="table_content">
-          <th scope="row">B.Tech CSE Core</th>
-          <th>VIT Vellore</th>
-          <th>2029</th>
-        </tr>
+        <caption>Academic Qualifications and Timeline</caption>
+        <thead>
+          <tr id="table_heading">
+            <th scope="col">Qualification</th>
+            <th scope="col">Institution</th>
+            <th scope="col">Year</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="table_content">
+            <td>B.Tech CSE Core</td>
+            <td>VIT Vellore</td>
+            <td>2029</td>
+          </tr>
+          <tr class="table_content">
+            <td>Senior Secondary (Class XII)</td>
+            <td>Delhi Public School</td>
+            <td>2025</td>
+          </tr>
+        </tbody>
       </table>
     </section>
 
@@ -536,41 +672,98 @@
       </h2>
 
       <dl id="terms_list">
-        <dt class="terms_list_item_title">Inverse Kinematics</dt>
-        <dd class="terms_list_item_description">The mathematical process of calculating the exact joint angles needed to
-          place a robot's end-effector at a specific target position in 3D space.
-        </dd>
+        <dt class="terms_list_item_title">Tag</dt>
+        <dd class="terms_list_item_description">A keyword inside angle brackets, such as &lt;p&gt; or &lt;/p&gt;, used to mark where an HTML piece starts or ends.</dd>
 
-        <dt class="terms_list_item_title">Firmware Root of Trust</dt>
-        <dd class="terms_list_item_description">An immutable, hardware-anchored cryptographic foundation built directly
-          into a device's chip that verifies the integrity of the bootloader and operating system before allowing the
-          device to start up.</dd>
+        <dt class="terms_list_item_title">Attribute</dt>
+        <dd class="terms_list_item_description">An extra setting placed inside an opening tag, like href or alt, to give the browser more information.</dd>
 
-        <dt class="terms_list_item_title">Ground Bounce</dt>
-        <dd class="terms_list_item_description">A sudden voltage spike on a circuit's ground reference caused by
-          multiple high-speed digital outputs switching simultaneously, which can trigger false logic states if proper
-          decoupling capacitors aren't placed near the IC pins.</dd>
+        <dt class="terms_list_item_title">Element</dt>
+        <dd class="terms_list_item_description">A complete HTML unit made up of an opening tag, its content, and a closing tag, or a self-contained tag like img.</dd>
       </dl>
     </section>
 
     <section id="gallery" class="section">
       <h2 id="gallery_title" class="section_title">Gallery</h2>
+
+      <h3>- Solar Panel Defect Detection</h3>
+      <div id="spd" class="image_div">
+
+        <figure id="birddrop_img">
+          <img src="images/spd/birddrop.png" alt="Bird drop defect on a solar panel" width="200">
+          <figcaption id="birddrop_cap">Bird Drop</figcaption>
+        </figure>
+
+        <figure id="clean_img">
+          <img src="images/spd/clean.png" alt="Clean solar panel surface" width="200">
+          <figcaption id="clean_cap">Clean</figcaption>
+        </figure>
+
+        <figure id="thermal_img">
+          <img src="images/spd/thermal.png" alt="Thermal camera image of a solar panel" width="200">
+          <figcaption id="thermal_cap">Thermal</figcaption>
+        </figure>
+
+        <figure id="dusty">
+          <img src="images/spd/dusty.png" alt="Dust covered solar panel" width="200">
+          <figcaption id="dusty_cap">Dusty</figcaption>
+        </figure>
+      </div>
+
+      <h3 id="scada_title">- Project Apex Scada</h3>
+
+      <div id="scada_div">
+
+        <figure id="scada_fig">
+          <img id="scada_img" src="images/apex-scada/output.png" alt="Web interface dashboard for Project Apex Scada" width="420">
+          <figcaption id="scada_cap">Apex-Scada Interface</figcaption>
+        </figure>
+
+      </div>
+
     </section>
 
     <section id="contact" class="section">
       <h2>Contact Me</h2>
-      <form id="contact_form">
+      <form id="contact-form">
         <div>
-          <label for="visitor">Your Name: </label>
-          <input id="visitor" name="visitor" required>
+          <label for="visitor">Your Name:</label>
+          <input type="text" id="visitor" name="visitor" required>
         </div>
         <div>
-          <label for="email">Email: </label>
+          <label for="email">Email:</label>
           <input id="email" name="email" type="email" required>
         </div>
-        <div style="border: none;">
-          <button type="submit">Check message</button>
+        <fieldset>
+          <legend>Reason for Contact</legend>
+          <div class="choice_group">
+            <input type="radio" id="project" class="radio_inp" name="reason" value="project" required>
+            <label for="project">Project</label>
+
+            <input type="radio" id="question" class="radio_inp" name="reason" value="question" required>
+            <label for="question">Question</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Topics of Interest</legend>
+          <div class="choice_group">
+            <input type="checkbox" id="html" name="topics" value="html">
+            <label for="html">HTML</label>
+            <input type="checkbox" id="design" name="topics" value="design">
+            <label for="design">Design</label>
+          </div>
+        </fieldset>
+
+        <div>
+          <label for="msg">Message:</label>
+          <textarea id="msg" name="msg" rows="4" required minlength="10"></textarea>
         </div>
+
+        <div class="form_actions">
+          <button type="submit">Send demo message</button>
+        </div>
+
       </form>
     </section>
 
@@ -600,6 +793,10 @@
       Next feedback
     </button>
   </aside>
+
+  <footer>
+    <p>Dhruv Patel - Student Profile Page</p>
+  </footer>
 
 </body>
 
